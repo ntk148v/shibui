@@ -5,15 +5,17 @@
   {{/* Table of Contents */}}
   {{ $hasToC := true }}
   {{ if isset .Params "toc" }}{{ $hasToC = .Params.toc }}{{ end }}
+  {{ $stickyToC := site.Params.stickytoc | default false }}
+  {{ if isset .Params "stickytoc" }}{{ $stickyToC = .Params.stickytoc }}{{ end }}
   {{ $headers := findRE "<h[2-6]" .Content }}
   {{ $links := findRE `href="#[^"]+"` .TableOfContents }}
   {{ $ids := slice }}
   {{ range $links }}
     {{ $ids = $ids | append (strings.TrimSuffix `"` (strings.TrimPrefix `href="#` .) | htmlUnescape) }}
   {{ end }}
-  <div class="single-layout{{ if and $hasToC (ge (len $headers) 1) }} has-toc{{ end }}">
+  <div class="single-layout{{ if and $stickyToC $hasToC (ge (len $headers) 1) }} has-sticky-toc{{ end }}">
   {{ if and $hasToC (ge (len $headers) 1) }}
-    {{ if $ids }}
+    {{ if and $stickyToC $ids }}
     <style>
       @supports (animation-timeline: view()) and (timeline-scope: --toc-test) {
       @media (min-width: 1100px) {

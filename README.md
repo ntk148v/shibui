@@ -61,7 +61,7 @@ Table of contents:
 - No JavaScript, except Mermaid on pages that use diagrams
 - Highly customizable through CSS variables
 - Mobile-responsive layout
-- Table of contents with a sticky sidebar on wide screens
+- Table of contents with an optional sticky sidebar on wide screens
 - Tags support
 
 ## Installation
@@ -138,6 +138,9 @@ You can configure theme behavior by adding parameters to your site's `config.tom
   # Show last modified date on posts (default: false)
   showlastmod = false
 
+  # Show the table of contents as a sticky sidebar on wide screens (default: false)
+  stickytoc = false
+
   # Social links (optional)
   twitterHandle = "username"
   ogImage = "/images/og-image.jpg"
@@ -146,6 +149,7 @@ You can configure theme behavior by adding parameters to your site's `config.tom
 Supported front matter parameters for individual pages:
 
 - `toc` (boolean): Show/hide table of contents (default: true)
+- `stickytoc` (boolean): Override the site's sticky table of contents setting
 - `comments` (boolean): Enable/disable comments for this page (default: site.Params.comments)
 - `showreadingtime` (boolean): Override reading time display (default: site.Params.showreadingtime)
 - `showlastmod` (boolean): Override last modified date display (default: site.Params.showlastmod)
@@ -212,8 +216,10 @@ With `noClasses = true`, Chroma emits inline `style="…"` colours and the theme
 
 ## Table of Contents Numbering
 
-Pages with headings show a table of contents. On wide screens it stays beside the
-article as a compact rail. Browsers supporting CSS scroll-driven animations
+Pages with headings show a collapsible table of contents. Set `stickytoc = true`
+in the site's `[params]` or `stickytoc: true` in a page's front matter to use a
+compact sidebar on wide screens. A page can set `stickytoc: false` to override
+the site setting. Browsers supporting CSS scroll-driven animations
 highlight the current heading; hover or keyboard focus also reveals a heading. Long tables
 of contents scroll with the page. On smaller
 screens it appears as a collapsible list above the article. Set `toc: false` in a
