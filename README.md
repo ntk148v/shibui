@@ -61,7 +61,7 @@ Table of contents:
 - No JavaScript, except Mermaid on pages that use diagrams
 - Highly customizable through CSS variables
 - Mobile-responsive layout
-- Table of Contents support
+- Table of contents with a sticky sidebar on wide screens
 - Tags support
 
 ## Installation
@@ -212,7 +212,14 @@ With `noClasses = true`, Chroma emits inline `style="…"` colours and the theme
 
 ## Table of Contents Numbering
 
-The table of contents is numbered automatically via CSS counters. To enable ordered numbering, set in your `config.toml`:
+Pages with headings show a table of contents. On wide screens it stays beside the
+article as a compact rail. Browsers supporting CSS scroll-driven animations
+highlight the current heading; hover or keyboard focus also reveals a heading. Long tables
+of contents scroll with the page. On smaller
+screens it appears as a collapsible list above the article. Set `toc: false` in a
+page's front matter to hide it. Links navigate to headings without JavaScript.
+
+The inline table of contents is numbered automatically via CSS counters. To enable ordered numbering, set in your `config.toml`:
 
 ```toml
 [markup.tableOfContents]

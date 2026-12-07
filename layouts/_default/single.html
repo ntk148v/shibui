@@ -3,17 +3,47 @@
   {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
 
   {{/* Table of Contents */}}
-  {{ $hasToC := .Params.toc | default true }}
+  {{ $hasToC := true }}
+  {{ if isset .Params "toc" }}{{ $hasToC = .Params.toc }}{{ end }}
   {{ $headers := findRE "<h[2-6]" .Content }}
+  {{ $links := findRE `href="#[^"]+"` .TableOfContents }}
+  {{ $ids := slice }}
+  {{ range $links }}
+    {{ $ids = $ids | append (strings.TrimSuffix `"` (strings.TrimPrefix `href="#` .) | htmlUnescape) }}
+  {{ end }}
+  <div class="single-layout{{ if and $hasToC (ge (len $headers) 1) }} has-toc{{ end }}">
   {{ if and $hasToC (ge (len $headers) 1) }}
-    <details class="toc" open>
+    {{ if $ids }}
+    <style>
+      @supports (animation-timeline: view()) and (timeline-scope: --toc-test) {
+      @media (min-width: 1100px) {
+        .single-layout {
+          timeline-scope: {{ range $i, $id := $ids }}{{ if $i }}, {{ end }}--toc-{{ md5 $id }}{{ end }};
+        }
+        {{ range $i, $id := $ids }}
+          {{ $name := printf "--toc-%s" (md5 $id) }}
+          .single-content [id={{ printf "%q" $id | safeCSS }}] {
+            view-timeline-name: {{ $name | safeCSS }};
+            view-timeline-inset: 25% 74%;
+          }
+          .toc-content a[href={{ printf "%q" (printf "#%s" $id) | safeCSS }}] {
+            animation: toc-enter 1s steps(1, end) both{{ if lt (add $i 1) (len $ids) }}, toc-leave 1s steps(1, end) both{{ end }};
+            animation-timeline: {{ $name | safeCSS }}{{ if lt (add $i 1) (len $ids) }}, --toc-{{ md5 (index $ids (add $i 1)) }}{{ end }};
+          }
+        {{ end }}
+      }
+      }
+    </style>
+    {{ end }}
+    <details class="toc{{ if gt (len $headers) 60 }} toc-long{{ end }}" open>
       <summary class="toc-title">Table of contents</summary>
-      <nav class="toc-content">
+      <div class="toc-content">
         {{ .TableOfContents }}
-      </nav>
+      </div>
     </details>
   {{ end }}
 
+  <article class="single-content">
    <!-- Content -->
    {{ .Content }}
    <div class="time">
@@ -45,5 +75,7 @@
         <a href="{{ "/" | relURL }}" class="back-link">../</a>
       {{ end }}
     </div>
+  </div>
+  </article>
   </div>
 {{ end }}
