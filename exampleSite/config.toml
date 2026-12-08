@@ -5,6 +5,18 @@ theme = "shibui"
 themesDir = "../.."
 enableGitInfo = true
 
+[params]
+# Enable the sticky table of contents on wide screens.
+stickytoc = true
+# (Optional, default true): Controls table of contents visibility.
+# Start and end levels can be controlled with markup.tableOfContents setting.
+toc = true
+# (Optional, default true) Enables comments template on pages
+# By default partials/docs/comments.html includes Disqus template
+# See https://gohugo.io/content-management/comments/#configure-disqus
+# Can be overwritten by same param in page frontmatter
+comments = true
+
 [params.author]
 name = "Kien Nguyen-Tuan"
 email = "kiennt2609@gmail.com"
